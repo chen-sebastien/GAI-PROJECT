@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 基於 ANN 之交易心理偏誤共情干預儀表板</title>
+    <!-- 引入 Google Fonts (Outfit & Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Chart.js (圖表庫 CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- 頂部標題區 -->
+        <header class="app-header">
+            <div class="header-main">
+                <span class="badge">行為金融學 × 類神經網路 (ANN)</span>
+                <h1 id="app-title">投資人交易偏誤即時診斷與共情干預系統</h1>
+                <p class="subtitle">自動監測散戶心態，觸發同理心防護機制，將短線恐慌導回長線資產配置軌道</p>
+            </div>
+            <button id="btn-sync" class="sync-button" onclick="syncBrokerAccount()">
+                <span class="icon">🔗</span> 一鍵同步模擬證券商
+            </button>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- 左側：輸入控制面板 (診斷參數) -->
+            <section class="card glass input-card">
+                <div class="card-header">
+                    <h2>⚙️ 投資人行為診斷感測器</h2>
+                    <p class="card-desc">調整或同步下方滑桿數據，神經網路將即時運算您的心理偏差機率</p>
+                </div>
+                
+                <div class="inputs-container">
+                    <!-- 1. 帳面損益 -->
+                    <div class="input-group">
+                        <div class="input-labels">
+                            <label for="pnl-slider">帳面損益 (Unrealized PnL)</label>
+                            <span class="value-display" id="pnl-value">0.00 %</span>
+                        </div>
+                        <input type="range" id="pnl-slider" min="-50" max="50" step="0.5" value="0" oninput="updateDiagnostics()">
+                        <div class="slider-ticks">
+                            <span>-50% 慘賠</span>
+                            <span>0% 平盤</span>
+                            <span>+50% 暴賺</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. 持股天數 -->
+                    <div class="input-group">
+                        <div class="input-labels">
+                            <label for="days-slider">目前持股天數 (Holding Days)</label>
+                            <span class="value-display" id="days-value">45 天</span>
+                        </div>
+                        <input type="range" id="days-slider" min="1" max="365" step="1" value="45" oninput="updateDiagnostics()">
+                        <div class="slider-ticks">
+                            <span>1天 短線</span>
+                            <span>180天 中期</span>
+                            <span>365天 長線</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. 當日看盤次數 -->
+                    <div class="input-group">
+                        <div class="input-labels">
+                            <label for="opens-slider">當日打開 APP 次數 (Daily App Opens)</label>
+                            <span class="value-display alert-text" id="opens-value">5 次</span>
+                        </div>
+                        <input type="range" id="opens-slider" min="0" max="50" step="1" value="5" oninput="updateDiagnostics()">
+                        <div class="slider-ticks">
+                            <span>0次 佛系</span>
+                            <span>25次 焦慮</span>
+                            <span>50次 極度狂熱</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. 大盤波動度 -->
+                    <div class="input-group">
+                        <div class="input-labels">
+                            <label for="vol-slider">大盤波動度 (Market Volatility)</label>
+                            <span class="value-display" id="vol-value">0.250</span>
+                        </div>
+                        <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.25" oninput="updateDiagnostics()">
+                        <div class="slider-ticks">
+                            <span>0.0 平靜市場</span>
+                            <span>0.5 中度震盪</span>
+                            <span>1.0 恐慌海嘯</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. 歷史衝動停損次數 -->
+                    <div class="input-group">
+                        <div class="input-labels">
+                            <label for="panic-slider">歷史衝動停損次數 (Panic Sells)</label>
+                            <span class="value-display" id="panic-value">1 次</span>
+                        </div>
+                        <input type="range" id="panic-slider" min="0" max="10" step="1" value="1" oninput="updateDiagnostics()">
+                        <div class="slider-ticks">
+                            <span>0次 理性紀律</span>
+                            <span>5次 心理脆弱</span>
+                            <span>10次 恐慌常客</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右側：神經網路分析與共情干預面板 -->
+            <section class="analysis-column">
+                <!-- 模型分析卡 (機率與診斷語) -->
+                <div class="card glass analysis-card" id="analysis-panel">
+                    <div class="card-header">
+                        <h2>🔮 ANN 類神經網路行為學診斷</h2>
+                        <span id="diagnostic-badge" class="state-badge badge-rational">理性狀態 (Rational)</span>
+                    </div>
+
+                    <div class="analysis-content">
+                        <!-- 圖表區 -->
+                        <div class="chart-container">
+                            <canvas id="probChart"></canvas>
+                        </div>
+                        <!-- 診斷對話框 -->
+                        <div class="diagnose-box" id="diagnose-box">
+                            <p class="diagnose-title">📋 心理行為學診斷：</p>
+                            <p class="diagnose-text" id="diagnose-text">載入中...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 共情干預面板 (動態抽換) -->
+                <div class="card glass intervention-card" id="intervention-panel">
+                    <!-- 理性狀態展示：常規長線配置 -->
+                    <div id="ui-rational" class="intervention-state active">
+                        <div class="intervention-header">
+                            <h3>📊 常規防禦性資產配置狀態</h3>
+                            <span class="card-badge green-badge">已鎖定長線軌道</span>
+                        </div>
+                        <p class="desc">您的情緒處於客觀區間，系統已維持「標準模式」，顯示全功能投資儀表板與再平衡清單。</p>
+                        
+                        <div class="portfolio-list">
+                            <div class="portfolio-item">
+                                <span class="asset-name">🇺🇸 美股大盤指數 ETF (VOO)</span>
+                                <span class="asset-pct">40.0 %</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="asset-name">🇹🇼 台灣加權指數 ETF (0050)</span>
+                                <span class="asset-pct">30.0 %</span>
+                            </div>
+                            <div class="portfolio-item">
+                                <span class="asset-name">📊 全球投資級公司債 ETF (BND)</span>
+                                <span class="asset-pct">30.0 %</span>
+                            </div>
+                        </div>
+                        <div class="rebalance-tip">
+                            <strong>📅 長線規劃提示：</strong> 距離您預設的下一季度資產再平衡 (Rebalance) 還有 <strong>45 天</strong>，期間不建議因大盤短期震盪進行追漲殺跌。
+                        </div>
+                    </div>
+
+                    <!-- 鴕鳥心態干預：共情防護罩 (強烈淡化虧損) -->
+                    <div id="ui-ostrich" class="intervention-state">
+                        <div class="intervention-header glowing-green">
+                            <h3>🕊️ 已觸發：交易心理「共情防護罩 (Empathy Shield)」</h3>
+                            <span class="card-badge blink-badge">心靈冷卻中</span>
+                        </div>
+                        <div class="empathy-card">
+                            <div class="empathy-msg">
+                                <p class="empathy-desc">「我們偵測到您的帳面出現浮虧且焦慮查閱次數高。為了防止衝動決策，系統已暫時為您隱藏刺激性數值，並切換至防禦配置。」</p>
+                            </div>
+                            
+                            <!-- 顯示長線防禦配置餅圖 -->
+                            <div class="defense-allocation">
+                                <h4>🛡️ 系統已自動切換至「長期防禦資產配置比例」：</h4>
+                                <div class="alloc-bars">
+                                    <div class="alloc-bar-item">
+                                        <div class="alloc-info"><span>📊 美國中期公債 ETF (IEF)</span> <span>50%</span></div>
+                                        <div class="bar-outer"><div class="bar-inner bond-bar" style="width: 50%;"></div></div>
+                                    </div>
+                                    <div class="alloc-bar-item">
+                                        <div class="alloc-info"><span>🪙 黃金信託 ETF (GLD)</span> <span>20%</span></div>
+                                        <div class="bar-outer"><div class="bar-inner gold-bar" style="width: 20%;"></div></div>
+                                    </div>
+                                    <div class="alloc-bar-item">
+                                        <div class="alloc-info"><span>🏢 全球防禦性股權 ETF (ACWV)</span> <span>30%</span></div>
+                                        <div class="bar-outer"><div class="bar-inner stock-bar" style="width: 30%;"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="advice-card">
+                                <strong>💡 行為引導卡：</strong>
+                                <p>歷史大數據顯示：當市場出現如當前 <strong><span id="ostrich-vol">0.8</span></strong> 的極端波动時，盲目砍倉將讓您錯過後續平均 <strong>14.5%</strong> 的反彈波段。請深呼吸，關閉看盤 APP，今天就給自己放個假吧！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 過早落袋干預：階梯式止盈引導器 -->
+                    <div id="ui-premature" class="intervention-state">
+                        <div class="intervention-header glowing-amber">
+                            <h3>🪜 已觸發：階梯式智能止盈引導器 (Laddered Take-Profit Guide)</h3>
+                            <span class="card-badge amber-badge">對抗獲利恐慌</span>
+                        </div>
+                        <p class="desc">大盤的高波動讓您產生「獲利回吐」的恐慌，急著把股票清倉。為了幫您留住長線利潤，系統已為您智能擬定「分批階梯止盈方案」：</p>
+                        
+                        <div class="ladder-container">
+                            <div class="ladder-step">
+                                <div class="step-num">Step 1</div>
+                                <div class="step-details">
+                                    <div class="step-title">落袋避險</div>
+                                    <div class="step-action">市價先賣出 <strong>25%</strong> 的持股，將部分獲利化為現金，安撫當下的焦慮。</div>
+                                </div>
+                            </div>
+                            <div class="ladder-step">
+                                <div class="step-num">Step 2</div>
+                                <div class="step-details">
+                                    <div class="step-title">設定移動止盈</div>
+                                    <div class="step-action">剩餘的 <strong>75%</strong> 持股保持長抱，並設定個股 <strong>回撤 8%</strong> 自動出場。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rebalance-tip">
+                            <strong>📊 理性數據對比：</strong> 
+                            歷史相似波動下，採用「分批止盈」的投資人，最終平均獲利比「一次性恐慌全清倉」的投資人高出 <strong>32.8%</strong>！
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 腳本引入 -->
+    <script src="app.js"></script>
+</body>
+</html>

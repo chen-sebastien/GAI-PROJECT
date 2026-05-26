@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Fintech Premium Design System (Stripe & Apple Matte Minimalist Aesthetic)
+   ========================================================================== */
+:root {
+    --bg-color: #08090d;           /* 深邃曜石黑，極致高級感 */
+    --card-bg: #11141d;            /* 曜石卡片底色 (無反光) */
+    --border-color: rgba(255, 255, 255, 0.05); /* 超細緻微光邊框 */
+    --text-primary: #f8fafc;       /* 象牙白 */
+    --text-secondary: #94a3b8;     /* 涼夜灰 */
+    
+    /* 專業金融莫蘭迪主題色 */
+    --color-rational: #10b981;    /* 翡翠綠 (理性狀態) */
+    --color-ostrich: #3b82f6;     /* 皇家藍 (鴕鳥防護) */
+    --color-premature: #f59e0b;   /* 琥珀金 (階梯止盈) */
+    --color-alert: #f43f5e;       /* 玫瑰紅 (高度焦慮) */
+    
+    --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   全局排版與容器 (Apple Style Containment)
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* 頂部導航 header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 30px;
+    gap: 20px;
+}
+
+.header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.badge {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+/* 證券商串接按鈕 */
+.sync-button {
+    background: #ffffff;
+    color: #0b0d13;
+    border: 1px solid #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sync-button:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
+}
+
+.sync-button:active {
+    transform: translateY(1px);
+}
+
+.sync-button.syncing {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+    pointer-events: none;
+}
+
+/* 主版面網格 */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .sync-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Stripe-like 曜石卡片元件 (Premium Obsidian Cards)
+   ========================================================================== */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.card-desc {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   輸入控制區與原生 iOS 滑桿風格 (iOS Native Slider Aesthetics)
+   ========================================================================== */
+.inputs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+/* 鴕鳥心態下強制淡化，但維持優雅的半磨砂遮罩，完全不像普通 AI 做出的模糊 */
+.inputs-container.blur-cool {
+    filter: grayscale(0.8) opacity(0.2);
+    pointer-events: none;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-labels label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.value-display {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* 行為數據過熱警告：維持高雅玫瑰紅，摒棄刺眼霓虹 */
+.alert-text {
+    color: var(--color-alert) !important;
+    background: rgba(244, 63, 94, 0.06) !important;
+    border: 1px solid rgba(244, 63, 94, 0.15) !important;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px; /* 超細滑軌 */
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid #1e293b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   ANN 診斷面板 (Stripe Elegant Information Layout)
+   ========================================================================== */
+.analysis-column {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.state-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* 狀態徽章 */
+.badge-rational {
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: var(--color-rational);
+}
+
+.badge-ostrich {
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    color: var(--color-ostrich);
+}
+
+.badge-premature {
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    color: var(--color-premature);
+}
+
+.analysis-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 150px;
+}
+
+/* 診斷卡片文字盒 */
+.diagnose-box {
+    background: rgba(255, 255, 255, 0.01);
+    border-left: 3px solid var(--color-rational);
+    border-radius: 0 6px 6px 0;
+    padding: 16px;
+    transition: border-color 0.4s ease;
+}
+
+.diagnose-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.diagnose-text {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+/* ==========================================================================
+   共情干預面板 (Apple Wallet Aesthetic & Muted Morandi Tones)
+   ========================================================================== */
+.intervention-card {
+    min-height: 220px;
+}
+
+.intervention-state {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intervention-state.active {
+    display: flex;
+}
+
+.intervention-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 12px;
+}
+
+.intervention-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.card-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.green-badge { background: rgba(16, 185, 129, 0.05); color: var(--color-rational); border: 1px solid rgba(16, 185, 129, 0.15); }
+.amber-badge { background: rgba(245, 158, 11, 0.05); color: var(--color-premature); border: 1px solid rgba(245, 158, 11, 0.15); }
+.blue-badge { background: rgba(59, 130, 246, 0.05); color: var(--color-ostrich); border: 1px solid rgba(59, 130, 246, 0.15); }
+
+.desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* 長線配置列表 */
+.portfolio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.portfolio-item {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+}
+
+.asset-name { font-weight: 500; color: #e2e8f0; }
+.asset-pct { font-weight: 700; color: var(--color-ostrich); }
+
+.rebalance-tip {
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   干預模式: 鴕鳥心態 (Apple Wallet Style Protective Card)
+   ========================================================================== */
+.empathy-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.empathy-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #93c5fd;
+    font-style: italic;
+    background: rgba(59, 130, 246, 0.03);
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 2px solid var(--color-ostrich);
+}
+
+.defense-allocation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.defense-allocation h4 {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+.alloc-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.alloc-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.alloc-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.bar-outer {
+    width: 100%;
+    height: 4px; /* 極簡細線條 */
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.bar-inner {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bond-bar { background: var(--color-ostrich); }
+.gold-bar { background: var(--color-premature); }
+.stock-bar { background: var(--color-rational); }
+
+.advice-card {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   干預模式: 過早落袋 (Stripe Doc-like Step Layout)
+   ========================================================================== */
+.ladder-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ladder-step {
+    display: flex;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.2s ease;
+}
+
+.ladder-step:hover {
+    border-color: rgba(245, 158, 11, 0.15);
+}
+
+.step-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-premature);
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.1);
+    padding: 2px 6px;
+    height: fit-content;
+    border-radius: 4px;
+}
+
+.step-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.step-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.step-action {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   高級過渡動畫 (Elegant UI Transitions)
+   ========================================================================== */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

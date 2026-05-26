@@ -1,0 +1,21 @@
+{
+    "last_updated": "2026-05-26",
+    "positions": [
+        {
+            "ticker": "2330.TW",
+            "name": "台積電",
+            "buy_date": "2026-03-10",
+            "buy_price": 820.0,
+            "qty": 1000,
+            "current_price": 508.4
+        },
+        {
+            "ticker": "2603.TW",
+            "name": "長榮",
+            "buy_date": "2026-05-12",
+            "buy_price": 182.5,
+            "qty": 2000,
+            "current_price": 188.5
+        }
+    ]
+}

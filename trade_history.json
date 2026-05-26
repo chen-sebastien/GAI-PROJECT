@@ -1,0 +1,35 @@
+[
+    {
+        "ticker": "2317.TW",
+        "name": "鴻海",
+        "trade_date": "2025-08-05",
+        "action": "sell",
+        "buy_price": 210.0,
+        "sell_price": 171.0,
+        "pnl_pct": -18.57,
+        "qty": 3000,
+        "market_vol_at_time": 0.85
+    },
+    {
+        "ticker": "2454.TW",
+        "name": "聯發科",
+        "trade_date": "2025-10-12",
+        "action": "sell",
+        "buy_price": 1150.0,
+        "sell_price": 890.0,
+        "pnl_pct": -22.6,
+        "qty": 1000,
+        "market_vol_at_time": 0.72
+    },
+    {
+        "ticker": "2303.TW",
+        "name": "聯電",
+        "trade_date": "2025-12-20",
+        "action": "sell",
+        "buy_price": 48.0,
+        "sell_price": 54.5,
+        "pnl_pct": 13.54,
+        "qty": 5000,
+        "market_vol_at_time": 0.22
+    }
+]
